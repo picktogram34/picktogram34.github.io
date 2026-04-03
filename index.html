@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran: Piktogram & Diagram Batang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffbeb; /* Kuning sangat pucat untuk dasar */
+            overflow-x: hidden;
+        }
+        
+        /* Animasi Transisi Halaman */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Animasi Latar Belakang Lingkaran Melayang */
+        @keyframes floatAnim {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+        @keyframes floatAnimReverse {
+            0% { transform: translateY(0px) scale(1) rotate(0deg); }
+            50% { transform: translateY(20px) scale(0.95) rotate(5deg); }
+            100% { transform: translateY(0px) scale(1) rotate(0deg); }
+        }
+        .animate-float { animation: floatAnim 8s ease-in-out infinite; }
+        .animate-float-delayed { animation: floatAnimReverse 10s ease-in-out infinite; animation-delay: 2s; }
+        .animate-float-fast { animation: floatAnim 6s ease-in-out infinite; animation-delay: 1s; }
+
+        /* Bar chart animasi */
+        .bar { transition: width 1s ease-in-out; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col relative z-0">
+
+    <!-- Animasi Lingkaran Background -->
+    <div class="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+        <!-- Lingkaran Kuning Besar -->
+        <div class="absolute w-[35rem] h-[35rem] bg-yellow-300 rounded-full opacity-40 top-[-10%] left-[-15%] animate-float"></div>
+        <!-- Lingkaran Hitam Sedang -->
+        <div class="absolute w-[20rem] h-[20rem] bg-black rounded-full opacity-[0.04] bottom-[-5%] right-[-5%] animate-float-delayed"></div>
+        <!-- Lingkaran Kuning Sedang -->
+        <div class="absolute w-[18rem] h-[18rem] bg-yellow-400 rounded-full opacity-50 top-[30%] right-[-5%] animate-float-fast"></div>
+        <!-- Lingkaran Hitam Kecil -->
+        <div class="absolute w-[8rem] h-[8rem] bg-black rounded-full opacity-[0.06] bottom-[20%] left-[10%] animate-float-delayed"></div>
+        <!-- Lingkaran Kuning Kecil -->
+        <div class="absolute w-[5rem] h-[5rem] bg-yellow-500 rounded-full opacity-60 top-[15%] left-[45%] animate-float"></div>
+    </div>
+
+    <!-- Header Profesional (Tema Lebah) -->
+    <header class="bg-yellow-400 sticky top-0 z-50 border-b-4 border-black shadow-lg">
+        <div class="container mx-auto px-4 md:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-4xl">🐝</span>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-black text-black tracking-tight">Matematika Menyenangkan</h1>
+                    <p class="text-xs md:text-sm font-bold text-slate-800 mt-0.5 uppercase tracking-wider">Bab 6: Piktogram & Diagram Batang</p>
+                </div>
+            </div>
+            <button onclick="showSection('home-section')" class="hidden md:flex items-center gap-2 bg-black text-yellow-400 hover:bg-slate-800 px-4 py-2 rounded-xl font-bold transition-colors shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Beranda
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8 max-w-5xl flex-grow flex flex-col justify-center relative z-10">
+
+        <!-- ==================== TAMPILAN UTAMA (HOME) ==================== -->
+        <section id="home-section" class="fade-in w-full my-auto py-8">
+            <div class="text-center mb-12">
+                <span class="bg-black text-yellow-400 text-sm font-bold px-5 py-2 rounded-full inline-block mb-4 shadow-md uppercase tracking-wide border-2 border-yellow-400">Media Pembelajaran Interaktif</span>
+                <h2 class="text-4xl md:text-5xl font-black text-black mb-4 leading-tight">Belajar Piktogram <br class="hidden md:block"> Semanis Madu! 🍯</h2>
+                <p class="text-lg font-medium text-slate-700 max-w-2xl mx-auto bg-white/60 p-3 rounded-xl backdrop-blur-sm border border-yellow-200">Pilih menu di bawah ini untuk mulai mempelajari materi atau langsung uji pemahamanmu melalui kuis.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 px-2 md:px-10">
+                <!-- Card Materi (Warna Kuning Solid) -->
+                <div onclick="showSection('materi-section')" class="group cursor-pointer bg-yellow-400 rounded-3xl p-8 border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:shadow-[12px_12px_0px_rgba(0,0,0,1)] hover:-translate-y-2 hover:-translate-x-1 transition-all duration-300 flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-300 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-black rounded-2xl flex items-center justify-center text-yellow-400 mb-6 shadow-lg z-10 border-2 border-black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-black text-black mb-3 z-10">Materi Belajar</h3>
+                    <p class="text-slate-800 font-medium mb-6 flex-grow z-10 text-lg">Pelajari konsep dasar Piktogram (Diagram Gambar) dan Diagram Batang beserta contoh-contoh visualnya.</p>
+                    <div class="flex items-center text-black font-black z-10 group-hover:translate-x-2 transition-transform text-lg bg-white inline-block w-max px-4 py-2 rounded-lg border-2 border-black">
+                        Mulai Belajar
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2 inline-block" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Card Kuis (Warna Cyan Cerah/Berwarna-warni) -->
+                <div onclick="showSection('registration-section')" class="group cursor-pointer bg-sky-400 rounded-3xl p-8 border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:shadow-[12px_12px_0px_rgba(0,0,0,1)] hover:-translate-y-2 hover:-translate-x-1 transition-all duration-300 flex flex-col h-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-sky-300 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110"></div>
+                    <div class="w-16 h-16 bg-black rounded-2xl flex items-center justify-center text-sky-400 mb-6 shadow-lg z-10 border-2 border-black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-black text-black mb-3 z-10">Kuis Evaluasi</h3>
+                    <p class="text-slate-900 font-medium mb-6 flex-grow z-10 text-lg">Kerjakan 15 soal interaktif untuk menguji kemampuanmu. Dapatkan nilai dan rincian jawabanmu di akhir.</p>
+                    <div class="flex items-center text-black font-black z-10 group-hover:translate-x-2 transition-transform text-lg bg-white inline-block w-max px-4 py-2 rounded-lg border-2 border-black">
+                        Mulai Kuis
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2 inline-block" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BAGIAN MATERI ==================== -->
+        <section id="materi-section" class="fade-in hidden w-full">
+            <div class="flex justify-between items-center mb-6">
+                <!-- Tombol Kembali Ditonjolkan -->
+                <button onclick="showSection('home-section')" class="flex items-center gap-2 bg-black text-yellow-400 hover:bg-slate-800 px-5 py-2.5 rounded-xl font-bold transition-all shadow-[4px_4px_0px_rgba(250,204,21,1)] border-2 border-yellow-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                    Kembali ke Beranda
+                </button>
+            </div>
+            
+            <div class="bg-white p-6 md:p-10 rounded-3xl border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+                <!-- Hiasan Lebah -->
+                <div class="absolute top-5 right-5 text-4xl opacity-80 animate-bounce">🐝</div>
+
+                <h2 class="text-3xl font-black text-black border-b-4 border-yellow-400 pb-4 mb-8 flex items-center gap-3 w-fit">
+                    <span class="bg-yellow-400 text-black p-2 rounded-xl border-2 border-black"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg></span>
+                    Materi Pembelajaran
+                </h2>
+                
+                <div class="mb-10">
+                    <h3 class="text-2xl font-black text-black mb-3 flex items-center gap-2"><span class="bg-yellow-400 text-black px-3 py-1 rounded-lg border-2 border-black">A</span> Piktogram</h3>
+                    <p class="mb-4 text-slate-700 font-medium leading-relaxed text-lg">
+                        <strong>Piktogram</strong> (atau diagram gambar) adalah cara menampilkan data menggunakan gambar atau simbol yang relevan dengan data tersebut. Setiap gambar biasanya mewakili jumlah tertentu.
+                    </p>
+                    <div class="bg-yellow-50 p-6 rounded-2xl border-4 border-yellow-300">
+                        <p class="font-black text-black mb-4 text-lg border-b-2 border-yellow-200 inline-block pb-1">Contoh Piktogram Hasil Panen Apel:</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left bg-white border-2 border-black rounded-lg overflow-hidden shadow-sm">
+                                <thead class="bg-yellow-400 text-black border-b-2 border-black">
+                                    <tr><th class="p-4 w-1/3 font-black text-lg border-r-2 border-black">Bulan</th><th class="p-4 font-black text-lg">Jumlah Panen</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b-2 border-black"><td class="p-4 font-bold text-slate-800 border-r-2 border-black">Januari</td><td class="p-4 text-2xl tracking-widest">🍎 🍎 🍎</td></tr>
+                                    <tr class="border-b-2 border-black bg-slate-50"><td class="p-4 font-bold text-slate-800 border-r-2 border-black">Februari</td><td class="p-4 text-2xl tracking-widest">🍎 🍎</td></tr>
+                                    <tr><td class="p-4 font-bold text-slate-800 border-r-2 border-black">Maret</td><td class="p-4 text-2xl tracking-widest">🍎 🍎 🍎 🍎 🍎</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-sm font-bold text-slate-700 mt-4 flex items-center gap-2 bg-yellow-200 inline-block px-3 py-1.5 rounded-lg border border-black">
+                            <span>💡</span> Keterangan: 1 🍎 (Apel) = 10 kg. Maka di bulan Januari panennya adalah 30 kg.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="text-2xl font-black text-black mb-3 flex items-center gap-2"><span class="bg-sky-400 text-black px-3 py-1 rounded-lg border-2 border-black">B</span> Diagram Batang</h3>
+                    <p class="mb-4 text-slate-700 font-medium leading-relaxed text-lg">
+                        <strong>Diagram Batang</strong> adalah bentuk penyajian data menggunakan batang-batang persegi panjang. Tinggi atau panjang batang menunjukkan jumlah atau frekuensi dari data tersebut. Diagram batang memiliki sumbu mendatar (horizontal) dan tegak (vertikal).
+                    </p>
+                    <div class="bg-sky-50 p-6 rounded-2xl border-4 border-sky-300">
+                        <p class="font-black text-black mb-6 text-lg border-b-2 border-sky-200 inline-block pb-1">Contoh Diagram Batang Buku Terjual:</p>
+                        <div class="flex flex-col gap-5 bg-white p-6 rounded-xl border-2 border-black shadow-sm">
+                            <div class="flex items-center">
+                                <span class="w-24 text-base font-bold text-slate-800">Senin</span>
+                                <div class="bg-yellow-400 h-8 rounded-r-lg bar border-2 border-black" style="width: 40%;"></div>
+                                <span class="ml-3 font-bold text-black bg-slate-100 px-3 py-1 rounded-lg border border-slate-300 text-sm">40 Buku</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-24 text-base font-bold text-slate-800">Selasa</span>
+                                <div class="bg-sky-400 h-8 rounded-r-lg bar border-2 border-black" style="width: 65%;"></div>
+                                <span class="ml-3 font-bold text-black bg-slate-100 px-3 py-1 rounded-lg border border-slate-300 text-sm">65 Buku</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-24 text-base font-bold text-slate-800">Rabu</span>
+                                <div class="bg-orange-500 h-8 rounded-r-lg bar border-2 border-black" style="width: 30%;"></div>
+                                <span class="ml-3 font-bold text-black bg-slate-100 px-3 py-1 rounded-lg border border-slate-300 text-sm">30 Buku</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center pt-6 border-t-2 border-slate-200 mt-8 flex flex-col md:flex-row justify-center gap-4">
+                    <button onclick="showSection('home-section')" class="bg-white text-black font-bold py-4 px-8 rounded-2xl border-4 border-black hover:bg-slate-100 transition-all shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-y-1">
+                        Kembali
+                    </button>
+                    <button onclick="showSection('registration-section')" class="inline-flex items-center justify-center gap-2 bg-yellow-400 text-black font-black py-4 px-10 rounded-2xl border-4 border-black shadow-[6px_6px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-y-1 transition-all text-lg">
+                        Lanjut ke Kuis
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BAGIAN FORMULIR IDENTITAS ==================== -->
+        <section id="registration-section" class="fade-in hidden w-full max-w-xl mx-auto">
+            <div class="bg-white p-8 md:p-10 rounded-3xl border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+                <!-- Hiasan bg -->
+                <div class="absolute top-0 right-0 w-40 h-40 bg-yellow-100 rounded-bl-full -mr-10 -mt-10 z-0"></div>
+                
+                <div class="relative z-10">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-yellow-400 text-black rounded-2xl flex items-center justify-center mx-auto mb-4 border-2 border-black shadow-md">
+                            <span class="text-2xl">📝</span>
+                        </div>
+                        <h2 class="text-3xl font-black text-black">Identitas Diri</h2>
+                        <p class="text-slate-600 mt-2 font-medium">Isi data di bawah ini sebelum memulai kuis</p>
+                    </div>
+                    
+                    <form id="user-form" class="space-y-5" onsubmit="startQuiz(event)">
+                        <div>
+                            <label class="block text-black font-black mb-2 text-sm uppercase tracking-wider">Nama Lengkap</label>
+                            <input type="text" id="user-name" required placeholder="Contoh: Fudak WInduko" class="w-full px-5 py-4 bg-slate-50 border-2 border-black rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:bg-white transition-all text-slate-800 font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-black font-black mb-2 text-sm uppercase tracking-wider">Asal Sekolah</label>
+                            <input type="text" id="user-school" required placeholder="Contoh: SDN Ngadirejo 03" class="w-full px-5 py-4 bg-slate-50 border-2 border-black rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:bg-white transition-all text-slate-800 font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-black font-black mb-2 text-sm uppercase tracking-wider">Kelas</label>
+                            <input type="text" id="user-class" required placeholder="Contoh: Kelas 4" class="w-full px-5 py-4 bg-slate-50 border-2 border-black rounded-xl focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:bg-white transition-all text-slate-800 font-medium">
+                        </div>
+                        
+                        <div class="pt-6 flex flex-col-reverse sm:flex-row gap-4">
+                            <!-- Tombol Kembali Diperbarui -->
+                            <button type="button" onclick="showSection('home-section')" class="w-full sm:w-1/3 bg-slate-200 text-black border-4 border-black font-black py-4 px-4 rounded-xl hover:bg-slate-300 transition-all shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-[0px_0px_0px_rgba(0,0,0,1)]">
+                                Kembali
+                            </button>
+                            <button type="submit" class="w-full sm:w-2/3 bg-sky-400 text-black border-4 border-black font-black py-4 px-4 rounded-xl transition-all shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-[0px_0px_0px_rgba(0,0,0,1)] flex justify-center items-center gap-2">
+                                Mulai Kuis 🚀
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BAGIAN KUIS ==================== -->
+        <section id="quiz-section" class="fade-in hidden w-full max-w-3xl mx-auto">
+            <!-- Tambahan Tombol Kembali di dalam Kuis -->
+            <div class="mb-4">
+                <button onclick="showSection('home-section')" class="inline-flex items-center gap-2 bg-white text-slate-800 border-2 border-black hover:bg-yellow-100 px-4 py-2 rounded-lg font-bold transition-colors shadow-[2px_2px_0px_rgba(0,0,0,1)] text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                    Kembali ke Menu Utama
+                </button>
+            </div>
+
+            <div class="bg-white p-6 md:p-10 rounded-3xl border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] relative">
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-200 rounded-full h-4 mb-6 border-2 border-black overflow-hidden">
+                    <div id="progress-bar" class="bg-yellow-400 h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div class="flex justify-between items-center border-b-4 border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-2 text-black">
+                        <span class="text-xl">🤔</span>
+                        <h2 class="text-xl font-black">Kuis Sedang Berlangsung</h2>
+                    </div>
+                    <span id="question-tracker" class="bg-black text-yellow-400 text-sm font-black px-4 py-1.5 rounded-xl border-2 border-yellow-400">Soal 1 / 15</span>
+                </div>
+                
+                <div id="question-container" class="mb-8">
+                    <h3 id="question-text" class="text-xl md:text-2xl font-black text-black mb-6 leading-relaxed bg-yellow-50 p-4 rounded-xl border-2 border-yellow-200">Pertanyaan akan muncul di sini...</h3>
+                    <div id="options-container" class="space-y-4">
+                        <!-- Opsi jawaban akan di-generate oleh JS -->
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-4 border-t-2 border-slate-100">
+                    <button id="next-btn" onclick="nextQuestion()" class="bg-sky-400 text-black border-4 border-black font-black py-3 px-8 rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-[0px_0px_0px_rgba(0,0,0,1)] transition-all hidden flex items-center gap-2">
+                        Selanjutnya
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                    </button>
+                    <button id="finish-btn" onclick="finishQuiz()" class="bg-yellow-400 text-black border-4 border-black font-black py-3 px-8 rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-[0px_0px_0px_rgba(0,0,0,1)] transition-all hidden flex items-center gap-2">
+                        Selesai & Lihat Nilai
+                        <span class="text-lg">🏆</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BAGIAN HASIL & DOWNLOAD ==================== -->
+        <section id="result-section" class="fade-in hidden w-full text-center">
+            
+            <div class="bg-white p-8 md:p-12 rounded-3xl border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] max-w-2xl mx-auto relative overflow-hidden">
+                <!-- Ornamen Latar -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-100 rounded-bl-full -mr-20 -mt-20 z-0"></div>
+                <div class="absolute bottom-0 left-0 w-40 h-40 bg-sky-100 rounded-tr-full -ml-10 -mb-10 z-0"></div>
+                
+                <div class="relative z-10">
+                    <div class="w-20 h-20 bg-yellow-400 text-black border-4 border-black rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-md">
+                        <span class="text-4xl">🎉</span>
+                    </div>
+                    <h2 class="text-4xl font-black text-black mb-2">Kuis Selesai!</h2>
+                    <p class="text-slate-700 font-medium mb-8 text-lg">Hebat, kamu telah menyelesaikan semua soal.</p>
+                    
+                    <div class="bg-white/90 backdrop-blur-sm border-4 border-black rounded-2xl p-6 md:p-8 mb-10 shadow-sm">
+                        <h3 class="text-xl font-black border-b-2 border-black pb-3 mb-5 text-left text-black flex items-center gap-2">
+                            <span>📋</span>
+                            Rangkuman Hasil
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-4 text-left mb-6 bg-slate-50 p-4 rounded-xl border-2 border-slate-200">
+                            <div class="flex flex-col"><span class="text-xs uppercase font-bold text-slate-500">Nama Lengkap</span><span id="res-name" class="font-black text-black text-lg"></span></div>
+                            <div class="flex flex-col"><span class="text-xs uppercase font-bold text-slate-500">Kelas</span><span id="res-class" class="font-black text-black text-lg"></span></div>
+                            <div class="flex flex-col md:col-span-2"><span class="text-xs uppercase font-bold text-slate-500">Asal Sekolah</span><span id="res-school" class="font-black text-black text-lg"></span></div>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-3 md:gap-4 text-center mt-6">
+                            <div class="bg-green-100 border-2 border-green-400 p-4 rounded-2xl shadow-sm">
+                                <p class="text-xs uppercase font-black text-green-700 mb-1">Benar</p>
+                                <p id="res-benar" class="text-3xl font-black text-green-700">0</p>
+                            </div>
+                            <div class="bg-red-100 border-2 border-red-400 p-4 rounded-2xl shadow-sm">
+                                <p class="text-xs uppercase font-black text-red-700 mb-1">Salah</p>
+                                <p id="res-salah" class="text-3xl font-black text-red-700">0</p>
+                            </div>
+                            <div class="bg-yellow-400 border-4 border-black p-4 rounded-2xl shadow-[4px_4px_0px_rgba(0,0,0,1)] transform scale-105">
+                                <p class="text-xs uppercase font-black text-black mb-1">NILAI</p>
+                                <p id="res-nilai" class="text-3xl md:text-4xl font-black text-black">0</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-5 font-bold">*Sistem Penilaian: (Jumlah Benar × 20) ÷ 3</p>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <button onclick="downloadWord()" class="w-full md:w-auto bg-sky-400 text-black border-4 border-black font-black py-4 px-8 rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-[0px_0px_0px_rgba(0,0,0,1)] transition-all flex items-center justify-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            Unduh Laporan (Word)
+                        </button>
+                        <button onclick="location.reload()" class="w-full md:w-auto bg-white text-black border-4 border-black font-black py-4 px-8 rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:bg-slate-100 hover:shadow-[0px_0px_0px_rgba(0,0,0,1)] transition-all">
+                            Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-slate-500 font-bold mt-auto relative z-10">
+        &copy; 2026 Media Pembelajaran Matematika 🐝
+    </footer>
+
+    <script>
+        // Data Soal Kuis (15 Soal)
+        const quizData = [
+            { question: "1. Apa yang dimaksud dengan piktogram?", options: ["Diagram yang menggunakan garis", "Diagram yang menggunakan gambar atau simbol", "Diagram yang berbentuk lingkaran", "Diagram menggunakan tulisan saja"], answer: "Diagram yang menggunakan gambar atau simbol" },
+            { question: "2. Pada piktogram, satu buah gambar bisa mewakili...", options: ["Hanya 1 benda", "Hanya 10 benda", "Jumlah tertentu sesuai keterangan", "Jumlah yang tidak pasti"], answer: "Jumlah tertentu sesuai keterangan" },
+            { question: "3. Apa itu diagram batang?", options: ["Penyajian data berupa batang persegi panjang", "Penyajian data menggunakan titik-titik", "Penyajian data menggunakan gambar buah", "Penyajian data yang berbentuk bulat"], answer: "Penyajian data berupa batang persegi panjang" },
+            { question: "4. Pada piktogram, jika 1 gambar apel mewakili 10 buah, maka 3 gambar apel mewakili berapa buah?", options: ["3 buah", "13 buah", "30 buah", "300 buah"], answer: "30 buah" },
+            { question: "5. Diagram batang memiliki dua buah sumbu utama, yaitu...", options: ["Sumbu miring dan melingkar", "Sumbu mendatar dan tegak", "Sumbu atas dan bawah", "Sumbu panjang dan pendek"], answer: "Sumbu mendatar dan tegak" },
+            { question: "6. Jika 1 gambar bintang = 5 nilai, berapa nilai untuk 4 gambar bintang?", options: ["9 nilai", "15 nilai", "20 nilai", "25 nilai"], answer: "20 nilai" },
+            { question: "7. Piktogram sering disebut juga dengan...", options: ["Diagram garis", "Diagram gambar", "Diagram lingkaran", "Diagram balok"], answer: "Diagram gambar" },
+            { question: "8. Bagian pada diagram batang yang biasanya menunjukkan jumlah/angka (frekuensi) terletak di...", options: ["Sumbu mendatar (horizontal)", "Sumbu tegak (vertikal)", "Judul diagram", "Di dalam batang"], answer: "Sumbu tegak (vertikal)" },
+            { question: "9. Keuntungan menggunakan piktogram adalah...", options: ["Sangat rumit dibuat", "Susah dipahami", "Lebih menarik dan mudah dipahami karena ada gambar", "Hanya bisa dipakai untuk data sedikit"], answer: "Lebih menarik dan mudah dipahami karena ada gambar" },
+            { question: "10. Pada diagram batang vertikal, semakin tinggi batangnya maka datanya menunjukkan...", options: ["Jumlah yang semakin kecil", "Jumlah yang semakin besar", "Jumlah yang tetap", "Tidak ada hubungannya"], answer: "Jumlah yang semakin besar" },
+            { question: "11. Jika kamu ingin menyajikan data jenis-jenis hewan peliharaan di kelas, diagram apa yang paling cocok jika ingin menggunakan ikon hewan?", options: ["Diagram Batang", "Piktogram", "Diagram Garis", "Tabel biasa"], answer: "Piktogram" },
+            { question: "12. Sebuah batang pada diagram menunjuk di antara angka 40 dan 50 tepat di tengah. Berapakah nilai data tersebut?", options: ["40", "45", "50", "42"], answer: "45" },
+            { question: "13. Diagram batang bisa digambar dengan posisi...", options: ["Hanya tegak (vertikal)", "Hanya mendatar (horizontal)", "Tegak (vertikal) maupun mendatar (horizontal)", "Melengkung"], answer: "Tegak (vertikal) maupun mendatar (horizontal)" },
+            { question: "14. Data: 10 siswa suka apel, 20 siswa suka jeruk, 15 suka mangga. Jika dibuat piktogram (1 gambar buah = 5 siswa), berapa gambar jeruk yang digambar?", options: ["2 gambar", "3 gambar", "4 gambar", "5 gambar"], answer: "4 gambar" },
+            { question: "15. Cara paling mudah melihat data paling banyak pada diagram batang adalah dengan melihat...", options: ["Batang yang paling pendek", "Batang yang paling tinggi / panjang", "Batang yang paling berwarna", "Batang di urutan pertama"], answer: "Batang yang paling tinggi / panjang" }
+        ];
+
+        // State variables
+        let currentQuestionIndex = 0;
+        let userData = { name: '', school: '', className: '' };
+        let userAnswers = []; // Array to store user's selected answers
+        let scoreSummary = { correct: 0, wrong: 0, finalScore: 0 };
+        let selectedOption = null;
+
+        // Navigasi Section
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Mulai Kuis
+        function startQuiz(e) {
+            e.preventDefault();
+            userData.name = document.getElementById('user-name').value;
+            userData.school = document.getElementById('user-school').value;
+            userData.className = document.getElementById('user-class').value;
+
+            // Reset Kuis state
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            scoreSummary = { correct: 0, wrong: 0, finalScore: 0 };
+            
+            showSection('quiz-section');
+            loadQuestion();
+        }
+
+        // Memuat Pertanyaan
+        function loadQuestion() {
+            selectedOption = null;
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('finish-btn').classList.add('hidden');
+            
+            const q = quizData[currentQuestionIndex];
+            document.getElementById('question-tracker').innerText = `Soal ${currentQuestionIndex + 1} / ${quizData.length}`;
+            document.getElementById('question-text').innerText = q.question;
+            
+            // Update Progress Bar
+            const progressPercentage = ((currentQuestionIndex) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-5 border-2 border-black rounded-xl hover:bg-yellow-100 hover:border-black focus:outline-none transition-all duration-200 option-btn text-black bg-white font-bold text-lg shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5";
+                
+                // Struktur HTML dalam tombol agar rapi
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3 pointer-events-none">
+                        <div class="w-6 h-6 rounded-full border-2 border-slate-400 flex-shrink-0 indicator transition-colors bg-white"></div>
+                        <span>${opt}</span>
+                    </div>
+                `;
+                
+                btn.onclick = () => selectOption(btn, opt);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // Memilih Opsi
+        function selectOption(btnElement, optionText) {
+            selectedOption = optionText;
+            
+            // Reset style semua tombol
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('bg-yellow-300', 'ring-2', 'ring-black');
+                btn.classList.add('bg-white');
+                // Reset indicator (bulatan)
+                const indicator = btn.querySelector('.indicator');
+                indicator.classList.remove('border-black', 'bg-black');
+                indicator.classList.add('border-slate-400', 'bg-white');
+                indicator.innerHTML = '';
+            });
+
+            // Tambah style aktif ke tombol terpilih
+            btnElement.classList.remove('bg-white');
+            btnElement.classList.add('bg-yellow-300', 'ring-2', 'ring-black');
+            
+            // Style indicator terpilih (tambah ceklis)
+            const indicator = btnElement.querySelector('.indicator');
+            indicator.classList.remove('border-slate-400', 'bg-white');
+            indicator.classList.add('border-black', 'bg-black');
+            indicator.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white mx-auto mt-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>';
+
+            // Tampilkan tombol Next/Selesai
+            if (currentQuestionIndex < quizData.length - 1) {
+                document.getElementById('next-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('finish-btn').classList.remove('hidden');
+            }
+        }
+
+        // Pertanyaan Selanjutnya
+        function nextQuestion() {
+            saveAnswer();
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        // Simpan jawaban sementara
+        function saveAnswer() {
+            const correctAnswer = quizData[currentQuestionIndex].answer;
+            const isCorrect = selectedOption === correctAnswer;
+            
+            userAnswers.push({
+                questionNumber: currentQuestionIndex + 1,
+                questionText: quizData[currentQuestionIndex].question,
+                userAnswer: selectedOption,
+                correctAnswer: correctAnswer,
+                status: isCorrect ? 'Benar' : 'Salah'
+            });
+
+            if (isCorrect) scoreSummary.correct++;
+            else scoreSummary.wrong++;
+        }
+
+        // Selesaikan Kuis
+        function finishQuiz() {
+            saveAnswer(); // simpan jawaban terakhir
+            
+            // Progress Bar penuh
+            document.getElementById('progress-bar').style.width = '100%';
+            
+            // Hitung Nilai (Rumus: Benar * 20 / 3)
+            let rawScore = (scoreSummary.correct * 20) / 3;
+            scoreSummary.finalScore = Number.isInteger(rawScore) ? rawScore : rawScore.toFixed(2);
+
+            // Tampilkan di UI
+            document.getElementById('res-name').innerText = userData.name;
+            document.getElementById('res-school').innerText = userData.school;
+            document.getElementById('res-class').innerText = userData.className;
+            document.getElementById('res-benar').innerText = scoreSummary.correct;
+            document.getElementById('res-salah').innerText = scoreSummary.wrong;
+            document.getElementById('res-nilai').innerText = scoreSummary.finalScore;
+
+            setTimeout(() => {
+                showSection('result-section');
+            }, 300); // delay dikit biar smooth
+        }
+
+        // Fungsi Download ke Ms Word
+        function downloadWord() {
+            // Membangun tabel detail jawaban HTML
+            let detailRows = '';
+            userAnswers.forEach(ans => {
+                let statusColor = ans.status === 'Benar' ? 'color: #15803d; font-weight: bold;' : 'color: #b91c1c; font-weight: bold;';
+                detailRows += `
+                    <tr>
+                        <td style="border: 1px solid #cbd5e1; padding: 8px; text-align: center;">${ans.questionNumber}</td>
+                        <td style="border: 1px solid #cbd5e1; padding: 8px;">${ans.questionText}</td>
+                        <td style="border: 1px solid #cbd5e1; padding: 8px;">${ans.userAnswer}</td>
+                        <td style="border: 1px solid #cbd5e1; padding: 8px;">${ans.correctAnswer}</td>
+                        <td style="border: 1px solid #cbd5e1; padding: 8px; text-align: center; ${statusColor}">${ans.status}</td>
+                    </tr>
+                `;
+            });
+
+            // Struktur HTML khusus untuk bisa dibaca Ms Word dengan baik
+            const wordHTML = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' 
+                      xmlns:w='urn:schemas-microsoft-com:office:word' 
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Hasil Kuis Piktogram dan Diagram Batang</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Arial, sans-serif; color: #334155; }
+                        h1 { text-align: center; color: #000; margin-bottom: 5px; }
+                        h3 { text-align: center; color: #64748b; margin-top: 0; font-weight: normal; }
+                        table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+                        th, td { border: 1px solid #000; padding: 10px; text-align: left; }
+                        th { background-color: #facc15; color: #000; }
+                        .text-center { text-align: center; }
+                    </style>
+                </head>
+                <body>
+                    <h1>LAPORAN HASIL KUIS MATEMATIKA 🐝</h1>
+                    <h3>Materi Bab 6: Piktogram dan Diagram Batang</h3>
+                    <hr style="border: 0; border-top: 2px solid #000; margin-bottom: 20px;">
+                    
+                    <table>
+                        <tr><th colspan="2" style="text-align: center; background-color: #fef08a; color: #000; font-size: 16px;">IDENTITAS SISWA</th></tr>
+                        <tr><td width="30%"><strong>Nama Lengkap</strong></td><td>${userData.name}</td></tr>
+                        <tr><td><strong>Asal Sekolah</strong></td><td>${userData.school}</td></tr>
+                        <tr><td><strong>Kelas</strong></td><td>${userData.className}</td></tr>
+                    </table>
+
+                    <table>
+                        <tr><th colspan="3" style="text-align: center; background-color: #fef08a; color: #000; font-size: 16px;">RINGKASAN NILAI</th></tr>
+                        <tr>
+                            <th class="text-center" width="33%">Jawaban Benar</th>
+                            <th class="text-center" width="33%">Jawaban Salah</th>
+                            <th class="text-center" width="33%">Nilai Akhir</th>
+                        </tr>
+                        <tr>
+                            <td class="text-center" style="font-size: 20px; color: #15803d;"><b>${scoreSummary.correct}</b></td>
+                            <td class="text-center" style="font-size: 20px; color: #b91c1c;"><b>${scoreSummary.wrong}</b></td>
+                            <td class="text-center" style="font-size: 24px; font-weight: bold; color: #000; background-color: #fef08a;">${scoreSummary.finalScore}</td>
+                        </tr>
+                    </table>
+                    <p style="text-align: right; font-size: 12px; color: #94a6b8; margin-top: -15px;">*Rumus Penilaian: (Benar x 20) / 3</p>
+
+                    <br>
+
+                    <table>
+                        <tr><th colspan="5" style="text-align: center; background-color: #facc15; color: #000; font-size: 16px;">RINCIAN JAWABAN SOAL</th></tr>
+                        <tr>
+                            <th width="5%" class="text-center">No</th>
+                            <th width="40%">Pertanyaan</th>
+                            <th width="20%">Jawaban Kamu</th>
+                            <th width="20%">Kunci Jawaban</th>
+                            <th width="15%" class="text-center">Status</th>
+                        </tr>
+                        ${detailRows}
+                    </table>
+                </body>
+                </html>
+            `;
+
+            // Membuat file Blob dan mengunduhnya
+            const blob = new Blob(['\ufeff', wordHTML], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            // Format penamaan file saat diunduh
+            const cleanName = userData.name.replace(/[^a-zA-Z0-9]/g, "_");
+            link.href = url;
+            link.download = `Hasil_Kuis_${cleanName}.doc`;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
